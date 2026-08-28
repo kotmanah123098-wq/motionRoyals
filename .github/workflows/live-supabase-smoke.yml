@@ -1,0 +1,52 @@
+name: Live Supabase Smoke Tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  RUN_LIVE_SMOKE_TESTS: "true"
+  SUPABASE_URL: https://zpmozyuuqjyewgtszwyv.supabase.co
+  NEXT_PUBLIC_SUPABASE_URL: https://zpmozyuuqjyewgtszwyv.supabase.co
+
+jobs:
+  live-supabase-smoke:
+    name: Live Supabase API smoke tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check required secrets
+        shell: bash
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "Missing GitHub secret: SUPABASE_SERVICE_ROLE_KEY"
+            echo "Add it in Repository Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Run live Supabase smoke tests
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_URL: https://zpmozyuuqjyewgtszwyv.supabase.co
+          NEXT_PUBLIC_SUPABASE_URL: https://zpmozyuuqjyewgtszwyv.supabase.co
+          RUN_LIVE_SMOKE_TESTS: "true"
+        run: npm run test:live

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="501" height="340" viewBox="0 0 501 340" role="img" aria-label="Royals Resto premium crown">
+  <defs>
+    <linearGradient id="crownGold" x1="98" y1="48" x2="397" y2="292" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff1a6"/>
+      <stop offset="0.18" stop-color="#d79a16"/>
+      <stop offset="0.34" stop-color="#fff6bd"/>
+      <stop offset="0.52" stop-color="#a96808"/>
+      <stop offset="0.72" stop-color="#f2c84c"/>
+      <stop offset="1" stop-color="#7b4704"/>
+    </linearGradient>
+    <linearGradient id="crownBand" x1="104" y1="217" x2="397" y2="294" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#643702"/>
+      <stop offset="0.2" stop-color="#d99b17"/>
+      <stop offset="0.38" stop-color="#fff2a1"/>
+      <stop offset="0.55" stop-color="#9b5d05"/>
+      <stop offset="0.73" stop-color="#f6d25b"/>
+      <stop offset="1" stop-color="#5d3202"/>
+    </linearGradient>
+    <radialGradient id="crownOrb" cx="35%" cy="25%" r="72%">
+      <stop offset="0" stop-color="#fffbe3"/>
+      <stop offset="0.28" stop-color="#ffe36c"/>
+      <stop offset="0.6" stop-color="#a76505"/>
+      <stop offset="0.84" stop-color="#f4c737"/>
+      <stop offset="1" stop-color="#5a3000"/>
+    </radialGradient>
+    <linearGradient id="crownEdge" x1="94" y1="50" x2="407" y2="296" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8c7"/>
+      <stop offset="0.25" stop-color="#a86405"/>
+      <stop offset="0.5" stop-color="#fff3a2"/>
+      <stop offset="0.76" stop-color="#8a5003"/>
+      <stop offset="1" stop-color="#ffe783"/>
+    </linearGradient>
+    <filter id="crownShadow" x="-14%" y="-13%" width="128%" height="130%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="9" stdDeviation="6" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="crownPolish" x="-7%" y="-7%" width="114%" height="114%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.8" result="softAlpha"/>
+      <feSpecularLighting in="softAlpha" surfaceScale="3" specularConstant="0.55" specularExponent="20" lighting-color="#fff2a4" result="shine">
+        <fePointLight x="205" y="76" z="140"/>
+      </feSpecularLighting>
+      <feComposite in="shine" in2="SourceAlpha" operator="in" result="shineIn"/>
+      <feComposite in="SourceGraphic" in2="shineIn" operator="arithmetic" k1="0" k2="1" k3="0.42" k4="0"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#crownShadow)">
+    <path
+      d="M102 223 C127 186 142 138 158 91 C181 150 201 190 224 206 C232 164 242 116 251 51 C260 116 269 164 277 206 C300 190 320 150 343 91 C359 138 374 186 399 223 C331 247 169 247 102 223 Z"
+      fill="url(#crownGold)"
+      stroke="url(#crownEdge)"
+      stroke-width="6"
+      stroke-linejoin="round"
+      filter="url(#crownPolish)"
+    />
+
+    <path
+      d="M111 220 C169 238 333 238 390 220 L383 249 C318 264 183 264 118 249 Z"
+      fill="url(#crownBand)"
+      stroke="#f7d861"
+      stroke-width="5"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M118 253 C181 268 320 268 383 253 L376 281 C306 296 195 296 125 281 Z"
+      fill="url(#crownBand)"
+      stroke="#f6d65d"
+      stroke-width="5"
+      stroke-linejoin="round"
+    />
+
+    <path d="M122 281 C184 298 317 298 379 281" fill="none" stroke="#5d3302" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
+    <path d="M123 275 C185 289 316 289 378 275" fill="none" stroke="#fff1a0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M116 246 C181 259 320 259 385 246" fill="none" stroke="#fff1a0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M120 224 C183 239 318 239 381 224" fill="none" stroke="#5b3100" stroke-width="5" stroke-linecap="round" opacity="0.48"/>
+
+    <circle cx="102" cy="223" r="11" fill="url(#crownOrb)" stroke="#f8d95d" stroke-width="3"/>
+    <circle cx="158" cy="91" r="15" fill="url(#crownOrb)" stroke="#f8d95d" stroke-width="3"/>
+    <circle cx="251" cy="51" r="17" fill="url(#crownOrb)" stroke="#f8d95d" stroke-width="3"/>
+    <circle cx="343" cy="91" r="15" fill="url(#crownOrb)" stroke="#f8d95d" stroke-width="3"/>
+    <circle cx="399" cy="223" r="11" fill="url(#crownOrb)" stroke="#f8d95d" stroke-width="3"/>
+
+    <path d="M251 156 L266 184 L251 213 L236 184 Z" fill="url(#crownOrb)" stroke="#ffe37a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M158 190 L168 207 L158 224 L148 207 Z" fill="url(#crownOrb)" stroke="#ffe37a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M343 190 L353 207 L343 224 L333 207 Z" fill="url(#crownOrb)" stroke="#ffe37a" stroke-width="3" stroke-linejoin="round"/>
+
+    <path d="M136 151 C143 178 152 199 169 218" fill="none" stroke="#fff0a0" stroke-width="4" stroke-linecap="round" opacity="0.66"/>
+    <path d="M366 151 C359 178 350 199 333 218" fill="none" stroke="#fff0a0" stroke-width="4" stroke-linecap="round" opacity="0.66"/>
+    <path d="M194 222 C223 230 279 230 308 222" fill="none" stroke="#fff7c2" stroke-width="8" stroke-linecap="round" opacity="0.42"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+/* Motion reveal helpers for GSAP */
+.reveal-up { opacity: 0; transform: translateY(24px); }
+.reveal-text { opacity: 0; clip-path: inset(100% 0 0 0); }
+.reveal-up.is-visible, .reveal-text.is-visible { opacity: 1; transform: translateY(0); clip-path: inset(0% 0 0 0); transition: opacity 0.9s ease, transform 0.9s ease, clip-path 0.9s ease; }
+
+/* Preloader lock */
+body.menu-booting { overflow: hidden; }

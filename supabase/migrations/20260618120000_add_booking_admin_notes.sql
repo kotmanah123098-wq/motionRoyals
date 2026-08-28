@@ -1,0 +1,1 @@
+alter table public.bookings add column if not exists admin_notes text default '';

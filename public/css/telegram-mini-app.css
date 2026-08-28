@@ -1,0 +1,115 @@
+body.telegram-mini-app {
+  --royals-tg-safe-top: max(
+    var(--tg-safe-area-inset-top, 0px),
+    var(--tg-content-safe-area-inset-top, 0px)
+  );
+  --royals-tg-safe-right: max(
+    var(--tg-safe-area-inset-right, 0px),
+    var(--tg-content-safe-area-inset-right, 0px)
+  );
+  --royals-tg-safe-bottom: max(
+    var(--tg-safe-area-inset-bottom, 0px),
+    var(--tg-content-safe-area-inset-bottom, 0px)
+  );
+  --royals-tg-safe-left: max(
+    var(--tg-safe-area-inset-left, 0px),
+    var(--tg-content-safe-area-inset-left, 0px)
+  );
+  min-height: var(
+    --royals-tg-viewport-height,
+    var(--tg-viewport-stable-height, var(--tg-viewport-height, 100dvh))
+  );
+  padding:
+    var(--royals-tg-safe-top)
+    var(--royals-tg-safe-right)
+    var(--royals-tg-safe-bottom)
+    var(--royals-tg-safe-left);
+}
+
+body.telegram-mini-app #public-view,
+body.telegram-mini-app #admin-view,
+body.telegram-mini-app #adm-sidebar,
+body.telegram-mini-app #adm-main,
+body.telegram-mini-app .hero-stage,
+body.telegram-mini-app.qr-menu-page #menu {
+  min-height: calc(
+    var(
+      --royals-tg-viewport-height,
+      var(--tg-viewport-stable-height, var(--tg-viewport-height, 100dvh))
+    )
+    - var(--royals-tg-safe-top)
+    - var(--royals-tg-safe-bottom)
+  );
+}
+
+body.telegram-mini-app #nav {
+  top: var(--royals-tg-safe-top);
+  right: var(--royals-tg-safe-right);
+  left: var(--royals-tg-safe-left);
+}
+
+body.telegram-mini-app #site-preloader,
+body.telegram-mini-app .mb,
+body.telegram-mini-app #ovl {
+  top: var(--royals-tg-safe-top);
+  right: var(--royals-tg-safe-right);
+  bottom: var(--royals-tg-safe-bottom);
+  left: var(--royals-tg-safe-left);
+}
+
+body.telegram-mini-app #ovl > button {
+  top: calc(18px + var(--royals-tg-safe-top)) !important;
+  right: calc(20px + var(--royals-tg-safe-right)) !important;
+}
+
+body.telegram-mini-app .guest-fab {
+  right: calc(18px + var(--royals-tg-safe-right));
+  bottom: calc(18px + var(--royals-tg-safe-bottom));
+}
+
+body.telegram-mini-app .guest-drawer {
+  top: var(--royals-tg-safe-top);
+  right: var(--royals-tg-safe-right);
+  bottom: auto;
+  height: calc(
+    var(
+      --royals-tg-viewport-height,
+      var(--tg-viewport-stable-height, var(--tg-viewport-height, 100dvh))
+    )
+    - var(--royals-tg-safe-top)
+    - var(--royals-tg-safe-bottom)
+  );
+  max-height: none;
+}
+
+body.telegram-mini-app #toast {
+  bottom: calc(24px + var(--royals-tg-safe-bottom));
+}
+
+@media (max-width: 767px) {
+  body.telegram-mini-app .guest-fab {
+    right: calc(12px + var(--royals-tg-safe-right));
+    bottom: calc(12px + var(--royals-tg-safe-bottom));
+  }
+
+  body.telegram-mini-app .guest-drawer {
+    top: auto;
+    bottom: var(--royals-tg-safe-bottom);
+    height: min(
+      86vh,
+      720px,
+      calc(
+        var(
+          --royals-tg-viewport-height,
+          var(--tg-viewport-stable-height, var(--tg-viewport-height, 100dvh))
+        )
+        - var(--royals-tg-safe-top)
+        - var(--royals-tg-safe-bottom)
+      )
+    );
+  }
+
+  body.telegram-mini-app #adm-mobile-nav {
+    top: calc(53px + var(--royals-tg-safe-top));
+  }
+}

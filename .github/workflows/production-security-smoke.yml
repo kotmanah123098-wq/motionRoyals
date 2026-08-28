@@ -1,0 +1,100 @@
+name: Production Security Smoke Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: "Production or preview URL to scan, for example https://your-site.vercel.app"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  security-smoke:
+    name: Security headers and OWASP ZAP baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Validate target URL
+        shell: bash
+        run: |
+          TARGET_URL="${{ inputs.target_url }}"
+
+          if [[ ! "$TARGET_URL" =~ ^https?:// ]]; then
+            echo "target_url must start with http:// or https://"
+            exit 1
+          fi
+
+          if [[ "$TARGET_URL" =~ ^https?://(localhost|127\.0\.0\.1|\[::1\])([:/]|$) ]]; then
+            echo "target_url must be a real deployed URL, not localhost"
+            exit 1
+          fi
+
+          echo "TARGET_URL=$TARGET_URL" >> "$GITHUB_ENV"
+
+      - name: Check security headers
+        shell: bash
+        run: |
+          set -e
+
+          echo "Checking headers for: $TARGET_URL"
+
+          HEADERS="$(curl -sSI "$TARGET_URL" | tr -d '\r')"
+
+          echo "$HEADERS"
+
+          require_header() {
+            local name="$1"
+
+            if ! echo "$HEADERS" | grep -iq "^$name:"; then
+              echo "Missing required security header: $name"
+              exit 1
+            fi
+          }
+
+          require_either_header() {
+            local first="$1"
+            local second="$2"
+
+            if ! echo "$HEADERS" | grep -iq "^$first:" && ! echo "$HEADERS" | grep -iq "^$second:"; then
+              echo "Missing required security header: $first or $second"
+              exit 1
+            fi
+          }
+
+          require_frame_protection() {
+            if echo "$HEADERS" | grep -iq "^X-Frame-Options:"; then
+              return 0
+            fi
+
+            if echo "$HEADERS" | grep -iq "^Content-Security-Policy:.*frame-ancestors"; then
+              return 0
+            fi
+
+            echo "Missing required frame protection: X-Frame-Options or CSP frame-ancestors"
+            exit 1
+          }
+
+          require_header "X-Content-Type-Options"
+          require_header "Referrer-Policy"
+          require_header "Permissions-Policy"
+          require_frame_protection
+          require_either_header "Content-Security-Policy" "Content-Security-Policy-Report-Only"
+
+          if [[ "$TARGET_URL" == https://* ]]; then
+            require_header "Strict-Transport-Security"
+          fi
+
+      - name: OWASP ZAP Baseline Scan
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: ${{ inputs.target_url }}
+          fail_action: true
+          allow_issue_writing: false
+          cmd_options: "-a"
